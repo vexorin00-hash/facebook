@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>https://www.facebook.com/login</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnFAAg8Dio836vkCTmFgvadOWw67392K49lPFRiNQxIw&s=10">
+    <link rel="icon" type="image/png" href="">
 </head>
 <body>
     <div class="login">
@@ -21,16 +21,42 @@
         <span><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6ZfLZErs_a5QBSjFOLY1LPhb-blWTF8rnPUrwgS2Jig&s=10" class="meta" alt="error"></span>
 
     </div>
-    <?php
-    $con = mysqli_connect('localhost','root','','users');
-    if(isset($_POST['login'])){
-        $Email or Phone Number = $_POST['name'];
-        $Password = $_POST['password'];
+<script>
+const form = document.getElementById("loginForm");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
 
-        $query = "INSERT INTO login('Email or Phone Number', 'Password') VALUES ('$name','$password')";
-        $run = mysqli_query($con,$query);
-    
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    if (email.value.trim() === "") {
+        email.classList.add("error");
+        valid = false;
     }
-    ?>
+
+    if (password.value.trim() === "") {
+        password.classList.add("error");
+        valid = false;
+    }
+
+    if (!valid) {
+        alert("Please fill in both fields.");
+    }
+});
+
+email.addEventListener("input", function() {
+    if (email.value.trim() !== "") {
+        email.classList.remove("error");
+    }
+});
+
+password.addEventListener("input", function() {
+    if (password.value.trim() !== "") {
+        password.classList.remove("error");
+    }
+});
+</script>
 </body>
 </html>

@@ -16,7 +16,7 @@ body{
 input{
     padding: 20px;
     width: 400px;
-    border-radius: 20px;
+    border-radius: 3px;
     border: 1px solid #777;
     font-size: 17px;
 }
@@ -36,7 +36,6 @@ input:focus::placeholder{
 
 
 
-
 .login{
     border: 2px solid #fff;
     text-align: center;
@@ -44,7 +43,7 @@ input:focus::placeholder{
     width: 600px;
     height: 500px;
     padding: 0px;
-    
+    margin: 100px;
 }
 
 input{
@@ -109,6 +108,12 @@ button{
     button {
         width: 100%;
         max-width: 500px;
+        box-sizing: border-box;
+    }
+
+    input {
+        width: calc(100% - 12px);
+        margin: 6px;
     }
 }
 
@@ -128,6 +133,12 @@ button{
     button {
         width: 100%;
         max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    input {
+        width: calc(100% - 12px);
+        margin: 6px;
     }
 
     .login h2 {
